@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Development Environment: the page recommended Python 3.9 to 3.11, but MLX 0.33.0 and mlx-lm 0.32.2 require 3.11 (3.10 silently gets older versions). It now asks for 3.11 or later, recommends 3.13 and names it in the setup commands; `uv venv` gets `--seed`, without which the `pip install` steps ran outside the environment.
 - LLMs, CUDA vs MLX, Frameworks: MLX was described as single-device with no distributed training or gradient checkpointing; `mx.distributed` (multi-Mac data/tensor/pipeline parallelism) and `--grad-checkpoint` exist.
 - mlx-forge was linked as `github.com/ml-explore/mlx-forge` (404) in 7 places and described as an ml-explore hub for porting and Metal kernels; it is a community conversion tool at `github.com/dgrauet/mlx-forge`. Porting Guide / Frameworks now recommend `mx.fast.metal_kernel` before a C++ extension (nanobind, not pybind11). Open Opportunities #8 and the CUDA-vs-MLX overview no longer claim MLX lacks Conv3d, causal masking or memory-efficient attention (fused SDPA measured at 0.2 GB for 16K tokens).
 - Tooling: "no MLX-native kernel profiler exists" now mentions `mx.metal.start_capture` (Xcode Metal debugger) and smeltr; per-kernel hardware counters remain the gap.

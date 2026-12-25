@@ -32,7 +32,7 @@ python3 -c "import platform; print(platform.machine())"
 # Must print: arm64    (NOT x86_64)
 ```
 
-Use Python 3.9+ (3.10 or 3.11 recommended). A version manager (`pyenv`, `uv`, or the python.org arm64 installer) avoids fighting the system Python.
+Use Python 3.11 or later; 3.13 is recommended, and the install commands on this page were checked with it. MLX 0.33.0 and mlx-lm 0.32.2 both require 3.11. On Python 3.10, `pip` gives no error: it silently installs the last versions that still supported it (MLX 0.32.5 and mlx-lm 0.31.3). A version manager (`pyenv`, `uv`, or the python.org arm64 installer) avoids fighting the system Python.
 
 ---
 
@@ -42,15 +42,15 @@ Never install into the system Python. Create an isolated environment per project
 
 ```bash
 # Option A: venv (built in)
-python3 -m venv .venv
+python3.13 -m venv .venv
 source .venv/bin/activate
 
 # Option B: uv (fast, recommended if you have it)
-uv venv
+uv venv --python 3.13 --seed    # --seed adds pip, which uv leaves out by default
 source .venv/bin/activate
 ```
 
-Confirm the environment is active and arm64 before installing.
+Name the version explicitly: a bare `python3` can be Apple's own Python, which is 3.9. Confirm the environment is active and arm64 before installing.
 
 ---
 
@@ -134,8 +134,8 @@ This saved array is what the [parity tests](05-testing-validation.md) compare ML
 ## A Minimal Working Setup, Start to Finish
 
 ```bash
-python3 -c "import platform; assert platform.machine()=='arm64'"  # gate
-python3 -m venv .venv && source .venv/bin/activate
+python3.13 -c "import platform; assert platform.machine()=='arm64'"  # gate
+python3.13 -m venv .venv && source .venv/bin/activate
 pip install mlx mlx-lm torch transformers
 git clone https://github.com/Blaizzy/mlx-vlm && cd mlx-vlm && pip install -e .
 python3 -c "import mlx.core as mx, mlx_vlm; print('ok', mx.array([1,2,3]).sum())"
